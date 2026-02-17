@@ -64,10 +64,7 @@ The wallpaper shows:
 - Today highlighted subtly
 - Last 7 days efficiency
 - Monthly efficiency + trend
-
-Minimal.
-Calm.
-Non-intrusive.
+- Longest Streek
 
 ---
 
