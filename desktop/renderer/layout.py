@@ -1,12 +1,20 @@
 # desktop/renderer/layout.py
 
-WIDTH = 1920
-HEIGHT = 1080
+import ctypes
+
+
+def get_screen_resolution():
+    user32 = ctypes.windll.user32
+    user32.SetProcessDPIAware()
+    width = user32.GetSystemMetrics(0)
+    height = user32.GetSystemMetrics(1)
+    return width, height
+
 
 GRID_COLUMNS = 7
 
-DOT_RADIUS = 14
-DOT_GAP = 40
+DOT_RADIUS = 30
+DOT_GAP = 84
 
 TODAY_SCALE = 1.0
 TODAY_OUTLINE_WIDTH = 3

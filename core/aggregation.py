@@ -52,3 +52,35 @@ def compute_trend(
     Positive = improvement, Negative = decline
     """
     return current_month_avg - previous_month_avg
+from datetime import datetime, timedelta
+
+
+def compute_streak(months, threshold=50):
+    all_days = []
+
+    for month in sorted(months.keys()):
+        for date_str in sorted(months[month].keys()):
+            all_days.append(
+                (date_str, months[month][date_str].efficiency_score)
+            )
+
+    if not all_days:
+        return 0
+
+    all_days.sort(reverse=True)
+
+    streak = 0
+    today = datetime.today().date()
+
+    for date_str, score in all_days:
+        day_date = datetime.fromisoformat(date_str).date()
+
+        if day_date > today:
+            continue
+
+        if score >= threshold:
+            streak += 1
+        else:
+            break
+
+    return streak

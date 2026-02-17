@@ -4,6 +4,7 @@ from datetime import date as date_cls, timedelta
 from datetime import datetime
 from core.models import DayRecord
 from core.scoring import compute_daily_efficiency
+from core.aggregation import compute_streak
 from core.aggregation import (
     compute_monthly_efficiency,
     compute_last_n_days_efficiency,
@@ -137,3 +138,6 @@ class DisciplineEngine:
         record.efficiency_score = efficiency
         record.recovery_used = True
         record.auto_locked = False
+
+    def get_streak(self, threshold=50):
+        return compute_streak(self.months, threshold)

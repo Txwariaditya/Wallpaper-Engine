@@ -19,9 +19,14 @@ def draw_dot(draw, x, y, radius, fill, outline=None, outline_width=0):
     draw.ellipse(bbox, fill=fill, outline=outline, width=outline_width)
 
 
-def draw_month_grid(draw, days, today_day, start_x, start_y):
+def draw_month_grid(draw, days, today_day, start_x, start_y, scale=1):
     col = 0
     row = 0
+    
+    DOT_RADIUS * scale
+    DOT_GAP * scale
+    TODAY_OUTLINE_WIDTH * scale
+    
 
     for day in range(1, 32):
         if day not in days:
